@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'MyProfile - Razzib Juliansyah')</title>
-    
+    <title>@yield('title', 'UNPAM - Prodi SI')</title>
+
     <!-- Path disesuaikan dengan double folder -->
     <link rel="stylesheet" href="{{ asset('bootstrap-5.3.8-dist/bootstrap-5.3.8-dist/css/bootstrap.min.css') }}">
 </head>
@@ -13,17 +13,17 @@
     <!-- Navbar Publik -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="{{ route('home') }}">MyProfile</a>
+            <a class="navbar-brand" href="{{ route('home') }}">UNPAM - Prodi SI</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
-            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-                <ul class="navbar-nav align-items-center">
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
                     <li class="nav-item"><a class="nav-link" href="{{ route('home') }}">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ route('projects.index') }}">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('profile.index') }}">Profile</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('projects.index') }}">Project</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ route('about') }}">About</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ route('contact') }}">Contact</a></li>
-                    <li class="nav-item ms-3"><a class="btn btn-warning btn-sm text-dark fw-semibold" href="{{ route('admin.dashboard') }}">Admin Panel</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('admin.dashboard') }}">Admin</a></li>
                 </ul>
             </div>
         </div>
@@ -35,8 +35,10 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-white text-center py-3 border-top mt-auto">
-        <small class="text-muted">&copy; 2026 Razzib Juliansyah. All rights reserved.</small>
+    <footer class="bg-white text-dark border-top text-center py-3 mt-auto">
+        <div class="container">
+            <p class="mb-0">&copy; {{ date('Y') }} UNPAM. All rights reserved.</p>
+        </div>
     </footer>
 
     <!-- Path JS disesuaikan -->

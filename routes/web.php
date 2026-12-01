@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\AdminAuthController;
 
 // ==========================================
 // RUTE PUBLIK (Akses Umum)
@@ -10,6 +11,10 @@ use App\Http\Controllers\AuthController;
 Route::get('/', function () {
     return view('page.home');
 })->name('home');
+
+Route::get('/profile', function () {
+    return view('page.profile');
+})->name('profile.index');
 
 Route::get('/projects', [ProjectController::class, 'index'])->name('projects.index');
 Route::get('/projects/{id}', [ProjectController::class, 'show'])->name('projects.show');
@@ -40,6 +45,9 @@ Route::middleware(['auth'])->prefix('admin')->group(function () {
 
     // Halaman Profil (Mengarah ke view page.profile milik mahasiswa)
     Route::get('/profile', [AuthController::class, 'profile'])->name('admin.profile');
+
+    // Halaman Data Users (tampilan AJAX yang memanggil API /api/users)
+    Route::get('/users', [AdminAuthController::class, 'halamanUsers'])->name('admin.users.index');
 
     // CRUD Projects Admin & Cetak PDF
     Route::get('/projects', [ProjectController::class, 'adminIndex'])->name('admin.projects.index');

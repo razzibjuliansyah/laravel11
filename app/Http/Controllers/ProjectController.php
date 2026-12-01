@@ -8,9 +8,18 @@ use Barryvdh\DomPDF\Facade\Pdf;
 
 class ProjectController extends Controller
 {
-    // Halaman Publik: Daftar Project dengan Pagination (3 per halaman)
-    public function index() {
-        $projects = Project::paginate(3);
+    // Halaman Publik: Daftar Project dengan Pencarian & Pagination (6 per halaman)
+    public function index(Request $request) {
+        $search = $request->input('search');
+
+        $projects = Project::when($search, function ($query, $search) {
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'like', "%{$search}%")
+                  ->orWhere('description', 'like', "%{$search}%")
+                  ->orWhere('tech', 'like', "%{$search}%");
+            });
+        })->paginate(6)->withQueryString();
+
         return view('page.projects', compact('projects'));
     }
 

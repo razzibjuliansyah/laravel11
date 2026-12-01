@@ -1,0 +1,31 @@
+$kind: http-request
+url: "{{base_url}}/api/users"
+method: POST
+headers:
+  Accept: application/json
+body:
+  type: formdata
+  content:
+    - type: text
+      key: name
+      value: Razzib Juliansyah Test
+    - type: text
+      key: email
+      value: razzib.test@contoh.com
+    - type: text
+      key: password
+      value: razzib123
+    - type: text
+      key: phone
+      value: "08123333333"
+    - type: text
+      key: address
+      value: Jakarta
+    - type: text
+      key: role
+      value: user
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+order: 4000

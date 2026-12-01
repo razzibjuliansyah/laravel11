@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{base_url}}/api/register"
+method: POST
+headers:
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+        "name": "Razzib Juliansyah",
+        "email": "razzib@contoh.com",
+        "password": "password",
+        "password_confirmation": "password"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      const json = pm.response.json();
+      if (json.access_token) {
+          pm.collectionVariables.set('token', json.access_token);
+      }
+    language: text/javascript
+order: 1000

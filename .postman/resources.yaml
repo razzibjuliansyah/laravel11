@@ -2,6 +2,12 @@
 workspace:
   id: f25292ba-3924-47bf-8a93-cf43a8db59ca
 
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+
+cloudResources:
+  collections:
+    ../postman/collections/ENDPOINT REST API: 8e3b2176-3b70-4a4b-8521-c1d41d44206b
+
 # All resources in the `postman/` folder are automatically registered in Local View.
 # Point to additional files outside the `postman/` folder to register them individually. Example:
 #localResources:

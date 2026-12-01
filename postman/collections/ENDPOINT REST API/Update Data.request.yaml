@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{base_url}}/api/users/3"
+method: PUT
+headers:
+  Accept: application/json
+body:
+  type: urlencoded
+  content:
+    name: Razzib Juliansyah Update
+    email: razzib.update@gmail.com
+    password: razzib123
+    address: Tangerang
+    role: admin
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+order: 5000

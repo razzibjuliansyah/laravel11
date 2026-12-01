@@ -14,7 +14,7 @@ class AdminSeeder extends Seeder
             ['email' => 'adminexample@gmail.com'],
             [
                 'name' => 'Administrator',
-                'password' => Hash::make('password'),
+                'password' => Hash::make(env('ADMIN_PASSWORD', 'password')),
             ]
         );
     }
